@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fio & Tear — Tecelagem Artesanal</title>
+<meta name="description" content="Fio & Tear — tapetes e tecidos artesanais tecidos à mão em tear manual.">
+<style>
+  :root{
+    --terra:#B5613D;
+    --terra-deep:#8A4529;
+    --indigo:#3E5C7A;
+    --mustard:#D9A441;
+    --cream:#F5EEDF;
+    --cream-2:#EADDC4;
+    --ink-soft:#6B5F4E;
+    --line:#DECBA0;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--cream); color:var(--terra-deep); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
+  .serif{font-family:Georgia,serif;}
+
+  nav{position:sticky; top:0; z-index:50; background:rgba(245,238,223,0.92); backdrop-filter:blur(8px); border-bottom:1px solid var(--line);}
+  .nav-row{display:flex; justify-content:space-between; align-items:center; padding:22px 36px;}
+  .brand{font-family:Georgia,serif; font-size:21px; letter-spacing:0.3px; display:flex; align-items:center; gap:10px;}
+  .brand .thread{width:16px; height:2px; background:repeating-linear-gradient(90deg, var(--terra) 0 4px, var(--mustard) 4px 8px);}
+  .brand span{color:var(--terra);}
+  .nav-links{display:flex; gap:32px; font-size:13px; letter-spacing:0.8px; text-transform:uppercase; color:var(--ink-soft);}
+  .nav-links a:hover{color:var(--terra);}
+  .menu-toggle{display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:8px;}
+  .menu-toggle span{width:26px; height:2px; background:var(--terra-deep); display:block;}
+
+  /* HERO — lançadeira do tear indo e vindo */
+  .hero{padding:60px 0 0; position:relative; overflow:hidden;}
+  .hero-grid{display:grid; grid-template-columns:1.05fr 0.95fr; gap:56px; align-items:center;}
+  .eyebrow{font-family:'Segoe UI',sans-serif; font-size:12.5px; letter-spacing:2px; text-transform:uppercase; color:var(--terra); margin-bottom:22px;}
+  h1{font-weight:400; font-size:46px; line-height:1.18; margin-bottom:24px;}
+  h1 em{font-style:italic; color:var(--terra);}
+  .hero p{font-size:16.5px; color:var(--ink-soft); max-width:440px; margin-bottom:32px;}
+  .btn{font-family:'Segoe UI',sans-serif; font-size:12.5px; letter-spacing:1px; text-transform:uppercase; padding:15px 28px; display:inline-block; transition:all .25s ease;}
+  .btn-solid{background:var(--terra-deep); color:var(--cream);}
+  .btn-solid:hover{background:var(--terra);}
+  .btn-line{border:1px solid var(--terra-deep); color:var(--terra-deep); margin-left:12px;}
+  .btn-line:hover{background:var(--terra-deep); color:var(--cream);}
+
+  .loom-stage{position:relative; aspect-ratio:4/3; border-radius:8px; overflow:hidden; box-shadow:0 25px 50px rgba(138,69,41,0.2);}
+  .loom-stage img{width:100%; height:100%; object-fit:cover; display:block;}
+  .warp-overlay{position:absolute; inset:0; display:flex; justify-content:space-evenly; padding:8% 12%; pointer-events:none;}
+  .warp-line{width:1px; background:rgba(245,238,223,0.55);}
+  .shuttle{
+    position:absolute; top:50%; left:8%; width:36px; height:14px; margin-top:-7px;
+    background:var(--mustard); border-radius:50%; box-shadow:0 4px 8px rgba(0,0,0,0.3);
+    animation:shuttle-pass 3s ease-in-out infinite;
+  }
+  @keyframes shuttle-pass{
+    0%,100%{ left:6%; }
+    50%{ left:76%; }
+  }
+
+  section{padding:90px 0;}
+  .section-head{max-width:560px; margin:0 auto 52px; text-align:center;}
+  .section-head .eyebrow{margin-bottom:16px;}
+  h2{font-weight:400; font-size:34px;}
+  h2 em{font-style:italic; color:var(--terra);}
+  .section-head p{color:var(--ink-soft); font-size:15px; margin-top:14px; font-family:'Segoe UI',sans-serif;}
+
+  /* PECAS */
+  .pieces{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
+  .piece{background:var(--cream);}
+  .piece .p-photo{aspect-ratio:1/1; overflow:hidden;}
+  .piece .p-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .piece:hover .p-photo img{transform:scale(1.06);}
+  .piece .p-info{padding:20px 20px 24px;}
+  .piece h3{font-family:Georgia,serif; font-weight:400; font-size:17px; margin-bottom:6px;}
+  .piece .price{font-family:'Segoe UI',sans-serif; font-size:14px; color:var(--terra);}
+
+  /* PROCESSO */
+  .process{background:var(--indigo); color:var(--cream);}
+  .proc-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(245,238,223,0.14);}
+  .proc-step{padding:0 26px 0 0;}
+  .proc-step .num{font-family:'Segoe UI',sans-serif; font-size:12px; color:var(--mustard); margin-bottom:16px;}
+  .proc-step h3{font-size:18px; margin-bottom:10px; font-family:Georgia,serif; font-weight:400;}
+  .proc-step p{font-size:13.5px; color:#D0D8E0; font-family:'Segoe UI',sans-serif;}
+
+  .contact-inner{display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center;}
+  .info-row{padding:16px 0; border-bottom:1px solid var(--line); font-size:15px; font-family:'Segoe UI',sans-serif;}
+  .info-row span{display:block; font-size:11px; letter-spacing:1px; text-transform:uppercase; color:var(--ink-soft); margin-bottom:5px;}
+
+  footer{border-top:1px solid var(--line); padding:34px 0; font-family:'Segoe UI',sans-serif;}
+  .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:13px; color:var(--ink-soft);}
+
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .shuttle{ animation:none; left:6%; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
+
+  @media(max-width:900px){
+    .nav-links{
+      display:none; position:fixed; top:66px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:20px;
+      background:var(--cream); border-bottom:1px solid var(--line); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
+    .hero-grid{grid-template-columns:1fr;}
+    h1{font-size:32px;}
+    .pieces{grid-template-columns:1fr 1fr;}
+    .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
+    .contact-inner{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
+    <div class="brand"><span class="thread"></span>Fio & Tear</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#pecas">Peças</a>
+      <a href="#processo">Processo</a>
+      <a href="#contato">Visitar</a>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <div class="eyebrow">Tecelagem manual em tear de madeira</div>
+      <h1>Tecido que nasce<br>fio a fio, no <em>tear</em>.</h1>
+      <p>Tapetes, mantas e panos de parede tecidos à mão, com fios de lã e algodão tingidos naturalmente.</p>
+      <a href="#pecas" class="btn btn-solid">Ver peças do tear</a>
+      <a href="#contato" class="btn btn-line">Encomendar tapete</a>
+    </div>
+    <div class="loom-stage">
+      <img src="https://images.pexels.com/photos/6634601/pexels-photo-6634601.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tecelã trabalhando em tear manual">
+      <div class="warp-overlay">
+        <div class="warp-line"></div><div class="warp-line"></div><div class="warp-line"></div>
+        <div class="warp-line"></div><div class="warp-line"></div><div class="warp-line"></div>
+      </div>
+      <div class="shuttle"></div>
+    </div>
+  </div>
+</header>
+
+<section id="pecas" class="wrap">
+  <div class="section-head reveal">
+    <div class="eyebrow">Do tear</div>
+    <h2>Quatro peças, <em>fios naturais</em></h2>
+  </div>
+  <div class="pieces">
+    <div class="piece reveal">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/5484587/pexels-photo-5484587.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tapete tecido listrado colorido"></div>
+      <div class="p-info">
+        <h3>Tapete Listrado</h3>
+        <div class="price">R$ 480</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.06s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/17043766/pexels-photo-17043766.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido artesanal com padrões geométricos"></div>
+      <div class="p-info">
+        <h3>Manta Geométrica</h3>
+        <div class="price">R$ 320</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.12s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/34005389/pexels-photo-34005389.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido colorido com franjas artesanais"></div>
+      <div class="p-info">
+        <h3>Pano de Parede</h3>
+        <div class="price">R$ 260</div>
+      </div>
+    </div>
+    <div class="piece reveal" style="transition-delay:.18s">
+      <div class="p-photo"><img src="https://images.pexels.com/photos/6634219/pexels-photo-6634219.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tear manual de madeira em uso"></div>
+      <div class="p-info">
+        <h3>Encomenda Personalizada</h3>
+        <div class="price">Sob consulta</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="process">
+  <div class="wrap" style="padding:80px 0;">
+    <div class="section-head reveal" style="margin-bottom:56px;">
+      <div class="eyebrow" style="color:var(--mustard);">Como tecemos</div>
+      <h2 style="color:var(--cream);">Do fio cru <em style="color:var(--mustard);">ao tecido pronto</em></h2>
+    </div>
+    <div class="proc-grid">
+      <div class="proc-step reveal"><div class="num">01</div><h3>Urdidura</h3><p>Fios verticais esticados no tear, na largura da peça final.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.06s"><div class="num">02</div><h3>Tingimento</h3><p>Fios tingidos com pigmentos naturais antes de tecer.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.12s"><div class="num">03</div><h3>Tecelagem</h3><p>Lançadeira passada fio a fio, criando a trama.</p></div>
+      <div class="proc-step reveal" style="transition-delay:.18s"><div class="num">04</div><h3>Acabamento</h3><p>Franjas amarradas à mão e lavagem final.</p></div>
+    </div>
+  </div>
+</div>
+
+<section id="contato" class="wrap">
+  <div class="contact-inner">
+    <div>
+      <div class="section-head reveal" style="text-align:left; margin-bottom:24px;">
+        <div class="eyebrow">Visite o ateliê</div>
+        <h2>Aberto de <em>quarta a sábado</em></h2>
+      </div>
+      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+    </div>
+    <div>
+      <div class="info-row"><span>Endereço</span>Rua do Tear, 18 — Bairro das Artes</div>
+      <div class="info-row"><span>Horário</span>Quarta a sábado, 10h às 18h</div>
+      <div class="info-row"><span>Telefone</span>(85) 99666-2288</div>
+      <div class="info-row"><span>E-mail</span>oi@fioetear.com.br</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <div>© 2026 Fio & Tear — Tecelagem Artesanal</div>
+    <div>TECIDO FIO A FIO, À MÃO</div>
+  </div>
+</footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+
+  const revealTargets = document.querySelectorAll('.reveal');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
+</script>
+
+</body>
+</html>
