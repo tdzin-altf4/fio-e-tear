@@ -5,6 +5,39 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Fio & Tear — Tecelagem Artesanal</title>
 <meta name="description" content="Fio & Tear — tapetes e tecidos artesanais tecidos à mão em tear manual.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/fio-e-tear/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F5EEDF'/%3E%3Cpath d='M6 10h20M6 16h20M6 22h20' stroke='%23B5613D' stroke-width='2'/%3E%3Ccircle cx='24' cy='16' r='3' fill='%23D9A441'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Fio & Tear — Tecelagem Artesanal">
+<meta property="og:description" content="Tapetes e tecidos artesanais tecidos à mão em tear manual.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/fio-e-tear/">
+<meta property="og:image" content="https://images.pexels.com/photos/6634601/pexels-photo-6634601.jpeg?auto=compress&cs=tinysrgb&w=1200">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fio & Tear — Tecelagem Artesanal">
+<meta name="twitter:description" content="Tapetes e tecidos artesanais tecidos à mão em tear manual.">
+<meta name="twitter:image" content="https://images.pexels.com/photos/6634601/pexels-photo-6634601.jpeg?auto=compress&cs=tinysrgb&w=1200">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Fio & Tear",
+  "description": "Ateliê de tecelagem artesanal em tear manual.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rua do Tear, 18 — Bairro das Artes"
+  },
+  "telephone": "+5585996662288",
+  "email": "oi@fioetear.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "10:00",
+    "closes": "18:00"
+  }
+}
+</script>
 <style>
   :root{
     --terra:#B5613D;
@@ -20,6 +53,11 @@
   html{scroll-behavior:smooth;}
   body{background:var(--cream); color:var(--terra-deep); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.65;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--terra); outline-offset:3px; border-radius:2px;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--terra-deep); color:var(--cream); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
+
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .serif{font-family:Georgia,serif;}
 
@@ -96,8 +134,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .shuttle{ animation:none; left:6%; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .piece .p-photo img{ transition:none; }
+    .piece:hover .p-photo img{ transform:none; }
   }
 
   @media(max-width:900px){
@@ -114,9 +155,18 @@
     .proc-grid{grid-template-columns:1fr 1fr; gap:30px;}
     .contact-inner{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:27px;}
+    h2{font-size:28px;}
+    .pieces{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -126,13 +176,13 @@
       <a href="#processo">Processo</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
       <span></span><span></span><span></span>
     </button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="hero-grid">
     <div>
       <div class="eyebrow">Tecelagem manual em tear de madeira</div>
@@ -142,7 +192,7 @@
       <a href="#contato" class="btn btn-line">Encomendar tapete</a>
     </div>
     <div class="loom-stage">
-      <img src="https://images.pexels.com/photos/6634601/pexels-photo-6634601.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tecelã trabalhando em tear manual">
+      <img src="https://images.pexels.com/photos/6634601/pexels-photo-6634601.jpeg?auto=compress&cs=tinysrgb&w=800" alt="Tecelã trabalhando em tear manual" width="800" height="600" fetchpriority="high">
       <div class="warp-overlay">
         <div class="warp-line"></div><div class="warp-line"></div><div class="warp-line"></div>
         <div class="warp-line"></div><div class="warp-line"></div><div class="warp-line"></div>
@@ -159,28 +209,28 @@
   </div>
   <div class="pieces">
     <div class="piece reveal">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/5484587/pexels-photo-5484587.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tapete tecido listrado colorido"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/5484587/pexels-photo-5484587.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tapete tecido listrado colorido" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Tapete Listrado</h3>
         <div class="price">R$ 480</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.06s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/17043766/pexels-photo-17043766.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido artesanal com padrões geométricos"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/17043766/pexels-photo-17043766.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido artesanal com padrões geométricos" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Manta Geométrica</h3>
         <div class="price">R$ 320</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.12s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/34005389/pexels-photo-34005389.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido colorido com franjas artesanais"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/34005389/pexels-photo-34005389.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tecido colorido com franjas artesanais" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Pano de Parede</h3>
         <div class="price">R$ 260</div>
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.18s">
-      <div class="p-photo"><img src="https://images.pexels.com/photos/6634219/pexels-photo-6634219.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tear manual de madeira em uso"></div>
+      <div class="p-photo"><img src="https://images.pexels.com/photos/6634219/pexels-photo-6634219.jpeg?auto=compress&cs=tinysrgb&w=400" alt="Tear manual de madeira em uso" width="400" height="400" loading="lazy"></div>
       <div class="p-info">
         <h3>Encomenda Personalizada</h3>
         <div class="price">Sob consulta</div>
@@ -189,7 +239,7 @@
   </div>
 </section>
 
-<div class="process">
+<div class="process" id="processo">
   <div class="wrap" style="padding:80px 0;">
     <div class="section-head reveal" style="margin-bottom:56px;">
       <div class="eyebrow" style="color:var(--mustard);">Como tecemos</div>
@@ -211,13 +261,13 @@
         <div class="eyebrow">Visite o ateliê</div>
         <h2>Aberto de <em>quarta a sábado</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Chamar no WhatsApp</a>
+      <a href="https://wa.me/5585996662288" class="btn btn-solid" target="_blank" rel="noopener">Chamar no WhatsApp</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Rua do Tear, 18 — Bairro das Artes</div>
       <div class="info-row"><span>Horário</span>Quarta a sábado, 10h às 18h</div>
-      <div class="info-row"><span>Telefone</span>(85) 99666-2288</div>
-      <div class="info-row"><span>E-mail</span>oi@fioetear.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5585996662288">(85) 99666-2288</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:oi@fioetear.com.br">oi@fioetear.com.br</a></div>
     </div>
   </div>
 </section>
@@ -232,9 +282,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const revealTargets = document.querySelectorAll('.reveal');
